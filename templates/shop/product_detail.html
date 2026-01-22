@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ product.name }} - Интернет-магазин{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'shop:product_list' %}">Главная</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'shop:category_detail' product.category.slug %}">{{ product.category.name }}</a></li>
+        <li class="breadcrumb-item active">{{ product.name }}</li>
+    </ol>
+</nav>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        {% if product.image %}
+            <img src="{{ product.image.url }}" class="img-fluid rounded shadow" alt="{{ product.name }}">
+        {% else %}
+            <div class="bg-secondary rounded shadow d-flex align-items-center justify-content-center" style="height: 400px;">
+                <i class="bi bi-image text-white" style="font-size: 5rem;"></i>
+            </div>
+        {% endif %}
+    </div>
+    <div class="col-md-6">
+        <span class="badge bg-info text-white mb-2">{{ product.category.name }}</span>
+        <h1 class="display-5 mb-3">{{ product.name }}</h1>
+        <p class="price mb-4">{{ product.price }} ₽</p>
+        
+        <div class="mb-4">
+            <h5>Описание:</h5>
+            <p class="text-muted">{{ product.description }}</p>
+        </div>
+
+        <div class="mb-4">
+            <h5>Наличие:</h5>
+            {% if product.available and product.stock > 0 %}
+                <span class="badge bg-success">
+                    <i class="bi bi-check-circle"></i> В наличии ({{ product.stock }} шт.)
+                </span>
+            {% else %}
+                <span class="badge bg-danger">
+                    <i class="bi bi-x-circle"></i> Нет в наличии
+                </span>
+            {% endif %}
+        </div>
+
+        {% if product.available and product.stock > 0 %}
+        <div class="d-grid gap-2">
+            <a href="{% url 'shop:add_to_cart' product.id %}" class="btn btn-primary btn-lg">
+                <i class="bi bi-cart-plus"></i> Добавить в корзину
+            </a>
+            <a href="{% url 'shop:product_list' %}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Продолжить покупки
+            </a>
+        </div>
+        {% else %}
+        <div class="alert alert-warning">
+            <i class="bi bi-exclamation-triangle"></i> К сожалению, этот товар в данный момент недоступен
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+

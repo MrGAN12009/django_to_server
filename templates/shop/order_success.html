@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Заказ оформлен - Интернет-магазин{% endblock %}
+
+{% block content %}
+<div class="text-center py-5">
+    <div class="mb-4">
+        <i class="bi bi-check-circle-fill text-success" style="font-size: 5rem;"></i>
+    </div>
+    <h1 class="display-4 mb-3">Спасибо за заказ!</h1>
+    <p class="lead text-muted mb-4">Ваш заказ успешно оформлен</p>
+    
+    <div class="card mx-auto" style="max-width: 600px;">
+        <div class="card-body">
+            <h5 class="card-title">Детали заказа</h5>
+            <hr>
+            <div class="text-start">
+                <p><strong>Номер заказа:</strong> #{{ order.id }}</p>
+                <p><strong>Получатель:</strong> {{ order.first_name }} {{ order.last_name }}</p>
+                <p><strong>Email:</strong> {{ order.email }}</p>
+                <p><strong>Телефон:</strong> {{ order.phone }}</p>
+                <p><strong>Адрес доставки:</strong> {{ order.city }}, {{ order.address }}, {{ order.postal_code }}</p>
+                <p><strong>Статус:</strong> <span class="badge bg-info">{{ order.get_status_display }}</span></p>
+                <hr>
+                <h6>Товары:</h6>
+                {% for item in order.items.all %}
+                <div class="d-flex justify-content-between mb-2">
+                    <span>{{ item.product.name }} × {{ item.quantity }}</span>
+                    <span>{{ item.get_cost }} ₽</span>
+                </div>
+                {% endfor %}
+                <hr>
+                <div class="d-flex justify-content-between">
+                    <h5>Итого:</h5>
+                    <h5 class="text-primary">{{ order.get_total_cost }} ₽</h5>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <p class="text-muted">Мы свяжемся с вами в ближайшее время для подтверждения заказа</p>
+        <a href="{% url 'shop:product_list' %}" class="btn btn-primary mt-3">
+            <i class="bi bi-arrow-left"></i> Вернуться в магазин
+        </a>
+    </div>
+</div>
+{% endblock %}
+
