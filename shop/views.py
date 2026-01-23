@@ -190,7 +190,7 @@ def checkout(request):
         'categories': Category.objects.all()
     }
 
-    return render(request, 'shop:checkout.html', context)
+    return render(request, 'shop/checkout.html', context)
 
 
 def order_success(request, order_id):
