@@ -200,5 +200,5 @@ def order_success(request, order_id):
         'order':order,
         'categories': Category.objects.all()
     }
-    return render(request, 'shop:order_success.html', context)
+    return render(request, 'shop/order_success.html', context)
 

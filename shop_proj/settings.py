@@ -143,7 +143,8 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # Security settings for production (активируются при DEBUG=False)
 if not DEBUG:
-    SECURE_SSL_REDIRECT = True  # Редирект HTTP -> HTTPS
+    #ПРИ ИСПОЛЬЗОВАНИИ NGINX НЕ ТРОГАЕМ ПАРАМЕТР SECURE_SSL_REDIRECT - ЕГО ВЫПОЛНЯЕТ NGINX
+    # SECURE_SSL_REDIRECT = True  # ОТКЛЮЧЕНО! Редирект делает Nginx
     SESSION_COOKIE_SECURE = True  # Cookie только через HTTPS
     CSRF_COOKIE_SECURE = True  # CSRF cookie только через HTTPS
     SECURE_BROWSER_XSS_FILTER = True  # XSS защита
@@ -152,3 +153,6 @@ if not DEBUG:
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True  # HSTS для поддоменов
     SECURE_HSTS_PRELOAD = True  # HSTS preload
     X_FRAME_OPTIONS = 'DENY'  # Защита от clickjacking
+    
+    # Правильная настройка для работы за Nginx proxy
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
