@@ -178,7 +178,7 @@ def checkout(request):
                 quantity = item.quantity
             )
 
-        cart.item.all().delete()
+        cart.items.all().delete()
         cart.delete()
 
         messages.success(request, f"Заказ #{order.id} успешно создан!")

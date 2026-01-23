@@ -10,8 +10,8 @@ services:
       - ./media:/app/media
       - static_volume:/app/staticfiles
     environment:
-      - DEBUG=False
-      - SECRET_KEY=django-insecure-change-this-in-production
+      - DEBUG=True
+      - SECRET_KEY=sdouighdfskdlhglksdjflka
       - ALLOWED_HOSTS=*
     restart: unless-stopped
     networks:
