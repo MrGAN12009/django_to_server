@@ -1,1 +1,44 @@
-/venv
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv/
+
+# Django
+*.log
+db.sqlite3
+db.sqlite3-journal
+/media
+/staticfiles
+local_settings.py
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Certbot & SSL
+certbot/conf/
+certbot/www/
+
+# Nginx logs
+nginx/logs/*.log
+
+# Environment variables
+.env
+.env.local
+.env.production
+
+# OS
+Thumbs.db
+.DS_Store
