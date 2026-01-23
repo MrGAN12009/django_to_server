@@ -280,3 +280,4 @@ curl -I https://forumcodes.ru/favicon.ico
 
 **Готово! Ваш сайт теперь с иконкой! 🎨✨**
 
+
